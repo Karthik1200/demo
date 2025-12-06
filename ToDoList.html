@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>To-Do List</h2>
+
+  <input id="name" placeholder="Enter name">
+  <input id="phoneno" placeholder="Enter phoneno">
+  <input id="emailid" placeholder="Enter emailid">
+  <input id="DOB" placeholder="Enter DOB">
+
+
+  <button onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("name");
+      let input1 = document.getElementById("phoneno");
+      let input2 = document.getElementById("emailid");
+      let input3 = document.getElementById("DOB");
+
+
+      let text = input.value.trim();
+      let text1 = input1.value.trim();
+      let text2 = input2.value.trim();
+      let text3 = input3.value.trim();
+
+      if (text === "" || text1==="" || text2==="" || text3==="") return;
+
+      let li = document.createElement("li");
+      li.textContent = text+"-"+text1+"-"+text2+"-"+text3;
+
+      
+      li.onclick = function() {
+        this.remove();
+      };
+
+      document.getElementById("list").appendChild(li);
+      input.value = "";
+      input1.value= "";
+      input2.value= "";
+      input3.value= "";
+    }
+  </script>
+</body>
+</html>

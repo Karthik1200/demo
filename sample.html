@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>To-Do List</h2>
+
+  <input id="name" placeholder="Enter name">
+  <input id="desc" placeholder="Enter description">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      let nameInput = document.getElementById("name");
+      let descInput = document.getElementById("desc");
+
+      let nameText = nameInput.value.trim();
+      let descText = descInput.value.trim();
+
+      if (nameText === "" || descText === "") return;
+
+      // Create list item
+      let li = document.createElement("li");
+      li.innerHTML = "<b>" + nameText + "</b>: " + descText;
+
+      // Create delete button
+      let btn = document.createElement("button");
+      btn.textContent = "❌";
+      btn.style.marginLeft = "10px";
+      btn.onclick = function() {
+        li.remove();
+      };
+
+      li.appendChild(btn);
+      document.getElementById("list").appendChild(li);
+
+      // Clear inputs
+      nameInput.value = "";
+      descInput.value = "";
+    }
+  </script>
+</body>
+</html>
